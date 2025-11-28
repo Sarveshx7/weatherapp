@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Weather</title>
+    <meta name="description" content="Beautiful, fast weather with forecast, hourly chart, AQI, tips, favorites, and installable PWA.">
+    <meta name="theme-color" content="#0f172a">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="icon" href="/icons/app-icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icons/app-icon.svg">
+    <link rel="preconnect" href="https://api.openweathermap.org" crossorigin>
+    <link rel="dns-prefetch" href="//api.openweathermap.org">
+    <link rel="preconnect" href="https://openweathermap.org" crossorigin>
+    <link rel="dns-prefetch" href="//openweathermap.org">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="dns-prefetch" href="//cdn.jsdelivr.net">
+    <link rel="stylesheet" href="weather.css" />
+  </head>
+  <body>
+    <div class="bg-orbs" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </div>
+    <main class="container">
+      <header class="hero">
+        <h1 class="title">Weather</h1>
+        <p class="subtitle">Instant conditions, elegantly presented</p>
+      </header>
+
+      <form id="search-form" class="elevated" autocomplete="off">
+        <input id="city-input" type="text" placeholder="Search city (e.g., London)" required />
+        <button type="submit" class="btn primary" title="Search">
+          <span class="btn-icon">🔍</span>
+          <span>Search</span>
+        </button>
+        <button type="button" id="loc-btn" class="btn ghost" title="Use your current location">
+          <span class="btn-icon">📍</span>
+          <span>Use my location</span>
+        </button>
+      </form>
+
+      <section class="controls">
+        <div class="units-toggle" role="group" aria-label="Units">
+          <button type="button" id="units-c" class="btn ghost" aria-pressed="true">°C</button>
+          <button type="button" id="units-f" class="btn ghost" aria-pressed="false">°F</button>
+        </div>
+        <div class="actions">
+          <button type="button" id="share-btn" class="btn ghost" title="Copy shareable link">🔗 Share</button>
+          <button type="button" id="fav-btn" class="btn ghost" title="Add to favorites">⭐ Add Favorite</button>
+        </div>
+      </section>
+
+      <section id="favorites-wrap" class="favorites hidden">
+        <div class="favorites-title">Favorites</div>
+        <div id="favorites" class="chips"></div>
+      </section>
+
+      <div id="status" class="status" aria-live="polite"></div>
+
+      <section id="result" class="card glass hidden" aria-live="polite">
+        <h2 id="city-name" class="city"></h2>
+        <div class="row">
+          <div class="temp" id="temp"></div>
+          <img id="icon" class="wx-icon" alt="" loading="lazy" decoding="async" />
+        </div>
+        <p id="desc" class="desc"></p>
+        <ul class="meta">
+          <li class="chip">Humidity: <span id="humidity"></span>%</li>
+          <li class="chip">Wind: <span id="wind"></span> <span id="wind-unit">m/s</span></li>
+        </ul>
+        <ul class="meta">
+          <li class="chip">AQI: <span id="aqi">—</span></li>
+          <li class="chip">Sunrise: <span id="sunrise">—</span></li>
+          <li class="chip">Sunset: <span id="sunset">—</span></li>
+        </ul>
+      </section>
+
+      <section id="tips" class="tips hidden"></section>
+
+      <section id="forecast" class="forecast hidden" aria-label="5 day forecast">
+        <div id="forecast-list" class="forecast-list"></div>
+      </section>
+
+      <section id="hourly" class="hourly hidden" aria-label="Hourly chart">
+        <canvas id="hourly-canvas" height="140"></canvas>
+      </section>
+
+      <footer class="footer">
+        <div id="vibes" class="vibes">Awaiting your city…</div>
+      </footer>
+    </main>
+
+    <script src="weather.js?v=dev"></script>
+  </body>
+</html>
